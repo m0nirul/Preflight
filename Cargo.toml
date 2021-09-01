@@ -1,0 +1,16 @@
+[package]
+name = "preflight"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "A Rust-powered command-line tool for declaratively verifying testing environment prerequisites."
+homepage = "https://github.com/your-username/preflight" # Placeholder
+repository = "https://github.com/your-username/preflight" # Placeholder
+license = "MIT"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_yaml = "0.9"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "time"] } # Added 'process' for async commands, 'time' for timeouts
+reqwest = { version = "0.11", features = ["json", "tokio-native-tls"] } # For HTTPS, consider native-tls or rustls
