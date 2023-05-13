@@ -1,22 +1,32 @@
+use clap::Parser;
+use std::path::PathBuf;
+
 mod config;
 mod checks;
 
-fn main() {
-    let config_path = "preflight.yaml"; // Default config file name
+/// Preflight: Declaratively verify testing environment prerequisites.
+#[derive(Parser, Debug)]
+#[command(author, version, about, long_about = None)]
+struct Args {
+    /// Path to the Preflight configuration file (TOML format).
+    #[arg(short, long, default_value = "preflight.toml")]
+    config: PathBuf,
+}
 
-    let app_config = match config::load_config(config_path) {
-        Ok(cfg) => cfg,
+fn main() {
+    let args = Args::parse();
+
+    match config::Config::load(&args.config) {
+        Ok(cfg) => {
+            println!("Preflight configuration loaded successfully:");
+            println!("  Name: {}", cfg.name);
+            // TODO: Proceed with executing checks based on `cfg`
+        },
         Err(e) => {
-            eprintln!("Error loading configuration: {}", e);
+            // Use the detailed ConfigError for user-friendly diagnostics.
+            eprintln!("Error: Failed to load configuration.");
+            eprintln!("Reason: {}", e);
             std::process::exit(1);
         }
-    };
-
-    // For now, just print a confirmation. Actual checks will be integrated later.
-    println!("Successfully loaded configuration: {:#?}", app_config);
-    println!("Starting preflight checks...");
-
-    // Example of a basic successful exit
-    println!("All preflight checks passed!");
-    std::process::exit(0);
+    }
 }
